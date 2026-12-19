@@ -1,0 +1,4 @@
+ansible_user: admin 
+ansible_password: "{{ vault_network_password }}"
+domain_name: "lab.local"
+ntp_server: "192.168.1.1" 

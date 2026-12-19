@@ -1,0 +1,8 @@
+--- 
+- name: "Déploiement complet des switches" 
+  hosts: lab_switches 
+  gather_facts: false 
+  roles: 
+    - switch_base 
+    - switch_vlans 
+    - switch_monitoring

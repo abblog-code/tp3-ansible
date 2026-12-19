@@ -1,0 +1,13 @@
+---
+# tasks file for roles/switch_monitoring
+
+- name: "Vérifier un voisin OSPF" 
+  cisco.ios.ios_command: 
+    commands: show ip ospf neighbor 
+  register: ospf_check 
+  ignore_errors: true 
+
+- name: "Signaler l'absence d'OSPF" 
+  ansible.builtin.debug: 
+    msg: "OSPF n'est pas configuré sur cet équipement" 
+  when: ospf_check.failed

@@ -1,0 +1,16 @@
+[lab_routers] 
+R1 ansible_host=192.168.1.1 
+
+[lab_switches] 
+SW1 ansible_host=192.168.1.11 
+SW2 ansible_host=192.168.1.12
+ 
+[lab_network:children] 
+lab_routers 
+lab_switches
+
+[lab_network:vars] 
+ansible_network_os=ios 
+ansible_connection=network_cli 
+ansible_user=admin 
+ansible_password="{{ vault_network_password }}" 

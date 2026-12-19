@@ -1,0 +1,14 @@
+---
+# tasks file for roles/switch_base
+
+- name: "Appliquer la configuration de base" 
+  cisco.ios.ios_config: 
+    src: switch_base.j2 
+  notify: Save config 
+
+- name: "Activer Rapid-PVST (SW1 uniquement)" 
+  cisco.ios.ios_config: 
+    lines:
+      - spanning-tree mode rapid-pvst 
+  when: inventory_hostname == "SW1"
+
