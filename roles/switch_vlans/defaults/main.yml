@@ -1,6 +1,6 @@
 ---
 # defaults file for roles/switch_vlans
-switch_vlans_list: 
+switch_vlans_list:
   - { id: 10, name: "USERS" } 
   - { id: 20, name: "SERVERS" } 
   - { id: 30, name: "GUEST" }

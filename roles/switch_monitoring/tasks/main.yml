@@ -1,6 +1,5 @@
 ---
 # tasks file for roles/switch_monitoring
-
 - name: "Vérifier un voisin OSPF" 
   cisco.ios.ios_command: 
     commands: show ip ospf neighbor 
